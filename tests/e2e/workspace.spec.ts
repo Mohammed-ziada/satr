@@ -123,7 +123,7 @@ for (const format of ['md', 'html'] as const) {
     await page.goto('./');
     const text = '# Export E2E\n\nمرحبا **world**';
     await page.locator('#editor').fill(text);
-    await expect(page.locator('#md strong')).toHaveText('world');
+    await expect(page.locator('#md strong')).toHaveText(['world']);
     const pending = page.waitForEvent('download');
     await fileAction(page, format === 'md' ? 'dlMd' : 'dlHtml');
     const download = await pending;
