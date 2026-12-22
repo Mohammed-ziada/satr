@@ -533,6 +533,10 @@
       .workspace-bar select { max-width:300px; min-width:120px; padding:6px 10px; border:1px solid var(--border); border-radius:8px; background:var(--panel-2); }
       .action-btn { border:1px solid var(--border); border-radius:8px; background:var(--panel-2); padding:7px 12px; cursor:pointer; color:var(--text); font:inherit; }
       .action-btn:hover { background:var(--accent-soft); }
+      .danger,.danger-text { color:#b42318; }
+      [data-theme="dark"] .danger,[data-theme="dark"] .danger-text { color:#fda4af; }
+      .delete-button { display:inline-flex; align-items:center; justify-content:center; min-width:40px; }
+      .delete-name { font-weight:700; overflow-wrap:anywhere; }
       .action-btn:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
       .local-note { margin-inline-start:auto; color:var(--muted); font-size:12px; }
       .saved.error { color:#b42318; opacity:1; }
@@ -804,6 +808,9 @@
       <button class="action-btn" id="newDraft" data-i18n="newDraft"></button>
       <button class="action-btn" id="renameDraft" data-i18n="renameDraft"></button>
       <button class="action-btn" id="historyBtn" data-i18n="history"></button>
+      <button class="action-btn danger delete-button" id="deleteDraft" data-i18n-title="deleteDraft">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg>
+      </button>
       <span class="local-note" data-i18n="localOnly"></span>
     </nav>
 
@@ -942,6 +949,16 @@
     </footer>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <dialog id="deleteDialog" aria-labelledby="deleteTitle" aria-describedby="deleteWarning">
+      <h2 id="deleteTitle" data-i18n="deleteTitle"></h2>
+      <p id="deleteDraftName" class="delete-name" dir="auto"></p>
+      <p id="deleteWarning" class="muted" data-i18n="deleteWarning"></p>
+      <p id="deleteError" class="danger-text" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="action-btn danger" id="confirmDelete" data-i18n="deleteDraft"></button>
+        <button class="action-btn" id="cancelDelete" data-close-dialog data-i18n="cancel"></button>
+      </div>
+    </dialog>
     <dialog id="renameDialog" aria-labelledby="renameTitle">
       <form id="renameForm">
         <h2 id="renameTitle" data-i18n="renameDraft"></h2>
@@ -1076,8 +1093,8 @@
       > 💡 **Tip:** change the text direction with the **Auto / RTL / LTR** buttons, and switch the interface language with the **العربية** button at the top.
     </script>
 
-    <script src="assets/drafts.js"></script>
-    <script src="assets/editor.js"></script>
+    <script src="assets/drafts.js?v=2"></script>
+    <script src="assets/editor.js?v=2"></script>
 
   </body>
 </html>

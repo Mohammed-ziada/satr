@@ -106,14 +106,32 @@
       doc.title = title;
       this._commit(next);
     }
+    remove(id = this.activeId, expected = this.state.drafts.find(d => d.id === id)) {
+      const next = this._fresh();
+      const doc = next.drafts.find(d => d.id === id);
+      if (!doc || !expected || doc.text !== expected.text || doc.updatedAt !== expected.updatedAt || doc.title !== expected.title) {
+        const error = new Error('Draft changed in another tab');
+        error.code = 'DRAFT_CHANGED';
+        throw error;
+      }
+      next.drafts = next.drafts.filter(d => d.id !== id);
+      if (!next.drafts.length) {
+        const empty = this._new(this.defaultName);
+        if (empty.id === id) empty.id += '-new';
+        next.drafts.push(empty);
+      }
+      const activeId = id === this.activeId ? next.drafts[0].id : this.activeId;
+      this._commit(next, activeId);
+      this.baselineText = this.active.text;
+      return this.active;
+    }
     update(text, {checkpoint = false} = {}) {
       text = String(text);
       // Metadata refreshes must not move the editor's last observed text revision.
       const before = {...this.active, text: this.baselineText};
       const next = this._fresh();
       let doc = next.drafts.find(d => d.id === this.activeId);
-      if (!doc) throw new Error('Unknown draft');
-      if (doc.text !== before.text && text !== doc.text) {
+      if (!doc || (doc.text !== before.text && text !== doc.text)) {
         // Another tab saved a different revision. Preserve both, never last-write-wins.
         doc = {...before,id:this.id(),title:`${before.title} (${this.conflictSuffix})`};
         while (next.drafts.some(d => d.id === doc.id)) doc.id += '-copy';

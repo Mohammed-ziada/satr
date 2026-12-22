@@ -18,6 +18,11 @@ try {
             drafts: "Drafts",
             newDraft: "+ New",
             renameDraft: "Rename",
+            deleteDraft: "Delete draft",
+            deleteTitle: "Delete this draft?",
+            deleteWarning: "This removes the draft and all its previous versions from this browser. This cannot be undone.",
+            deleted: "Draft deleted",
+            deleteChanged: "This draft changed or was deleted in another tab. Refresh the page and review it before deleting.",
             history: "History",
             moreTools: "More tools",
             lessTools: "Fewer tools",
@@ -109,6 +114,11 @@ try {
             drafts: "المسودات",
             newDraft: "+ جديدة",
             renameDraft: "تسمية",
+            deleteDraft: "حذف المسودة",
+            deleteTitle: "حذف المسودة؟",
+            deleteWarning: "سيتم حذف المسودة وكل نسخها السابقة من هذا المتصفح. لا يمكن التراجع عن الحذف.",
+            deleted: "تم حذف المسودة",
+            deleteChanged: "المسودة اتعدلت أو اتحذفت في تبويب تاني. حدّث الصفحة وراجعها قبل الحذف.",
             history: "النسخ السابقة",
             moreTools: "المزيد",
             lessTools: "أقل",
@@ -1049,6 +1059,31 @@ try {
             render(); refreshDrafts(); saveStatus(true); ed.focus();
           } catch (_) { saveStatus(false); }
         });
+        let pendingDeletion = null;
+        $("#deleteDraft").addEventListener("click", () => {
+          if (!flushSave()) return;
+          pendingDeletion = drafts.active;
+          $("#deleteDraftName").textContent = pendingDeletion.title;
+          $("#deleteError").textContent = "";
+          $("#deleteDialog").showModal();
+          $("#cancelDelete").focus();
+        });
+        $("#confirmDelete").addEventListener("click", () => {
+          if (!pendingDeletion) return;
+          try {
+            const current = drafts.remove(pendingDeletion.id, pendingDeletion);
+            pendingDeletion = null;
+            clearTimeout(saveTimer);
+            ed.value = current.text; dirty = false;
+            ed.scrollTop = pv.scrollTop = 0;
+            render(); refreshDrafts(); saveStatus(true);
+            $("#deleteDialog").close(); toast(t("deleted"));
+          } catch (error) {
+            $("#deleteError").textContent = t(error.code === "DRAFT_CHANGED" ? "deleteChanged" : "saveError");
+            if (error.code !== "DRAFT_CHANGED") saveStatus(false);
+          }
+        });
+        $("#deleteDialog").addEventListener("close", () => { pendingDeletion = null; });
         $("#renameDraft").addEventListener("click", () => {
           $("#draftName").value = drafts.active.title;
           $("#draftName").setCustomValidity("");
