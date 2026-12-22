@@ -104,10 +104,17 @@
         display: block;
         width: 150px;
         height: 50px;
-        padding: 3px 6px;
-        border-radius: 8px;
-        background: #ffffff;
-        object-fit: contain;
+        --logo-ink: var(--header-text);
+        --logo-accent: #2dd4bf;
+        /* Reuse the approved transparent silhouette; color it for its surface. */
+        background:
+          linear-gradient(var(--logo-accent), var(--logo-accent))
+            left center / 43% 100% no-repeat,
+          linear-gradient(var(--logo-accent), var(--logo-accent))
+            right bottom / 47% 34% no-repeat,
+          var(--logo-ink);
+        -webkit-mask: url("assets/satr-logo.png") center / contain no-repeat;
+        mask: url("assets/satr-logo.png") center / contain no-repeat;
         flex: none;
       }
       .brand-name {
@@ -703,7 +710,7 @@
   <body>
     <header class="top">
       <div class="brand">
-        <img class="logo" src="assets/satr-logo.png" alt="" width="150" height="50" />
+        <span class="logo" aria-hidden="true"></span>
         <h1 class="brand-name" data-i18n="title"></h1>
       </div>
 
