@@ -22,17 +22,24 @@
 - Arabic/English code blocks and tables preserve intended indentation.
 
 ### Task 1: Local drafts and recovery
-- [ ] Write and run failing Node tests for migration, isolated documents, persisted selection, rename, snapshots, restore, bounds, corruption, quota failure, and concurrent changes.
-- [ ] Implement assets/drafts.js exposing DraftStore, normalizeSample, StorageError, and a storage key.
-- [ ] Extract editor.js; integrate draft picker/new/rename/history dialogs, flush pending saves before switches and pagehide, migrate legacy data safely, and report storage errors.
-- [ ] Run node --test and browser scenarios for create/edit/switch/reload/rename/restore.
+- [x] Write and run failing Node tests for migration, isolated documents, persisted selection, rename, snapshots, restore, bounds, corruption, quota failure, and concurrent changes.
+- [x] Implement assets/drafts.js exposing DraftStore, normalizeSample, StorageError, and a storage key.
+- [x] Extract editor.js; integrate draft picker/new/rename/history dialogs, flush pending saves before switches and pagehide, migrate legacy data safely, and report storage errors.
+- [x] Run node --test and browser scenarios for create/edit/switch/reload/rename/restore.
 
 ### Task 2: Samples, SVG, and mobile tools
-- [ ] Verify the legacy sample bug with a normalization regression test, then normalize template indentation while preserving fenced code indentation.
-- [ ] Trace the approved transparent logo into vector paths; use native inline themed SVG and a small SVG favicon. Keep original assets available.
-- [ ] Keep bold/italic/heading/list/link visible on mobile; move secondary tools into an accessible toggle, 44px touch targets, and preserve selection on formatting.
-- [ ] Run node --test, syntax/diff checks, inspect desktop and 390px Arabic/English layouts in dark/light.
+- [x] Verify the legacy sample bug with a normalization regression test, then normalize template indentation while preserving fenced code indentation.
+- [x] Trace the approved transparent logo into vector paths; use native inline themed SVG and a small SVG favicon. Keep original assets available.
+- [x] Keep bold/italic/heading/list/link visible on mobile; move secondary tools into an accessible toggle, 44px touch targets, and preserve selection on formatting.
+- [x] Run node --test, syntax/diff checks, inspect desktop and 390px Arabic/English layouts in dark/light.
 
 ## Final verification and release
-- [ ] Review diff for data loss and stale save paths; fix material issues and rerun checks.
+- [x] Review diff for data loss and stale save paths; fix material issues and rerun checks.
 - [ ] Merge the verified feature branch locally into main, push using the isolated personal credentials, and verify Pages serves the new files and behavior.
+
+## Verification ledger
+
+- Task 1 complete: store tests RED→GREEN, manual create/rename/switch-before-debounce/clear/restore/reload passed.
+- Task 2 complete: Arabic/English sample headings, lists, tables, and code indentation inspected; SVG rendered with no backdrop; mobile 390px and 320px, RTL/LTR, dark/light inspected.
+- Independent final review found one P1 stale-tab rename data-loss path. Fixed with an independent observed-text baseline plus editor refresh after rename; reproducing test failed before the fix and passed after it.
+- Full suite: 15 tests passed. No deferred findings.

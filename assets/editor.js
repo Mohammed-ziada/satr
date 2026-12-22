@@ -412,7 +412,7 @@ try {
         }
         function flushSave() {
           clearTimeout(saveTimer);
-          if (!dirty && ed.value === drafts.active.text) return true;
+          if (!dirty) return true;
           try {
             const before = drafts.active.id;
             drafts.update(ed.value);
@@ -1059,8 +1059,14 @@ try {
           event.preventDefault();
           if (!$("#draftName").value.trim()) { $("#draftName").setCustomValidity(t("nameRequired")); $("#draftName").reportValidity(); return; }
           if (!flushSave()) return;
-          try { drafts.rename($("#draftName").value); refreshDrafts(); $("#renameDialog").close(); }
-          catch (_) { saveStatus(false); }
+          try {
+            drafts.rename($("#draftName").value);
+            // A metadata change can observe text saved by another tab. Display it too.
+            const current = drafts.select(drafts.active.id);
+            ed.value = current.text;
+            dirty = false;
+            render(); refreshDrafts(); saveStatus(true); $("#renameDialog").close();
+          } catch (_) { saveStatus(false); }
         });
         $("#draftName").addEventListener("input", () => $("#draftName").setCustomValidity(""));
         $$('[data-close-dialog]').forEach(button => button.addEventListener("click", () => button.closest("dialog").close()));

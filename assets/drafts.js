@@ -53,6 +53,7 @@
         this._commit(this.state, doc.id);
       }
       this.activeId = this.state.activeId;
+      this.baselineText = this.active.text;
     }
     _parse(raw) {
       try { return validate(JSON.parse(raw)); }
@@ -86,12 +87,14 @@
       while (next.drafts.some(d => d.id === doc.id)) doc.id += '-copy';
       next.drafts.push(doc);
       this._commit(next, doc.id);
+      this.baselineText = doc.text;
       return copy(doc);
     }
     select(id) {
       const next = this._fresh();
       if (!next.drafts.some(d => d.id === id)) throw new Error('Unknown draft');
       this._commit(next, id);
+      this.baselineText = this.active.text;
       return this.active;
     }
     rename(title) {
@@ -105,7 +108,8 @@
     }
     update(text, {checkpoint = false} = {}) {
       text = String(text);
-      const before = this.active;
+      // Metadata refreshes must not move the editor's last observed text revision.
+      const before = {...this.active, text: this.baselineText};
       const next = this._fresh();
       let doc = next.drafts.find(d => d.id === this.activeId);
       if (!doc) throw new Error('Unknown draft');
@@ -128,6 +132,7 @@
         doc.updatedAt = now;
       }
       this._commit(next, doc.id);
+      this.baselineText = this.active.text;
       return this.active;
     }
     restore(id) {
