@@ -1,11 +1,10 @@
 # Satr brand assets
 
-Approved concept 03, recolored deep teal (#0F766E).
+Approved concept 03, deep teal (#0F766E), generated with image_gen.
+Prompt: preserve the approved two rounded writing lines and I-beam cursor; replace purple with deep teal; retain the Arabic lettering; isolate the horizontal logo and matching icon on transparent backgrounds.
 
-- `satr-logo.png`: transparent horizontal lockup, Arabic سَطر and Latin Satr.
-- `satr-icon.png`: white writing lines and text cursor on a teal rounded square.
-
-Generated with the built-in image_gen tool from concept 03.
-Prompt: preserve the approved two rounded writing lines and I-beam cursor; replace purple with deep teal #0F766E; retain near-black Arabic lettering; isolate the horizontal logo and matching standalone icon on transparent backgrounds.
-
-The header uses the logo alpha as a CSS mask, with its lettering inheriting `--header-text` and mint teal details for contrast on the dark header in both application themes. No backdrop is drawn. On a light surface, the same mask can use `--logo-ink: #111827` and `--logo-accent: #0F766E`. Original logo pixels are preserved.
+- `satr-logo.png` and `satr-icon.png`: original generated masters, preserved.
+- `satr-logo.svg`: traced vector silhouette of the approved master, with light/dark color preferences.
+- `satr-icon.svg`: native vector favicon; `apple-touch-icon.png` is rendered from it at 180px.
+- The header embeds the same vector paths, with lettering inheriting `--header-text` and mint teal detail for contrast. No backdrop is drawn.
+- `tools/vectorize-logo.py` reproducibly generates the logo paths from the approved alpha silhouette.
