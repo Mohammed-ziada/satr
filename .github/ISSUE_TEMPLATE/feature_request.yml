@@ -1,0 +1,29 @@
+name: 'تحسين / Feature request'
+description: 'اقترح تحسينًا لتجربة الكتابة / Suggest an improvement to writing'
+title: '[Feature]: '
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        اشرح الحاجة أولًا. يعمل سَطر محليًا دون حسابات أو تحليلات.
+        Start with the need. Satr works locally without accounts or analytics.
+  - type: textarea
+    id: need
+    attributes:
+      label: 'ما المشكلة التي تحاول حلها؟ / What problem are you trying to solve?'
+      description: 'صف المهمة والعائق الحالي / Describe your task and the current obstacle.'
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 'التحسين المقترح / Proposed improvement'
+      description: 'كيف سيتغير الاستخدام؟ / How would the experience change?'
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 'بدائل وأثر متوقع / Alternatives and impact'
+      description: 'اذكر البدائل وأي أثر على الخصوصية أو البيانات أو إمكانية الوصول / Include alternatives and effects on privacy, data or accessibility.'

@@ -1,0 +1,165 @@
+.md {
+  font-family: var(--font);
+  font-size: var(--fs);
+  line-height: 1.9;
+  color: var(--text);
+  max-width: 880px;
+  margin: 0 auto;
+  overflow-wrap: break-word;
+}
+.md > :first-child {
+  margin-top: 0;
+}
+.md h1,
+.md h2,
+.md h3,
+.md h4,
+.md h5,
+.md h6 {
+  margin: 1.5em 0 0.6em;
+  line-height: 1.45;
+  font-weight: 700;
+}
+.md h1 {
+  font-size: 2em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+}
+.md h2 {
+  font-size: 1.5em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border);
+}
+.md h3 {
+  font-size: 1.25em;
+}
+.md h4 {
+  font-size: 1.05em;
+}
+.md h5 {
+  font-size: 0.95em;
+}
+.md h6 {
+  font-size: 0.9em;
+  color: var(--muted);
+}
+.md p,
+.md ul,
+.md ol,
+.md blockquote,
+.md pre,
+.md table,
+.md dl {
+  margin: 0 0 1em;
+}
+.md ul,
+.md ol {
+  padding-inline-start: 1.8em;
+}
+.md li > ul,
+.md li > ol {
+  margin: 0.25em 0 0;
+}
+.md li + li {
+  margin-top: 0.2em;
+}
+.md li:has(> input[type='checkbox']) {
+  list-style: none;
+}
+.md li > input[type='checkbox'] {
+  margin-inline: -1.4em 0.45em;
+  vertical-align: middle;
+  accent-color: var(--accent);
+  width: 1em;
+  height: 1em;
+}
+.md blockquote {
+  margin-inline: 0;
+  padding: 0.5em 1.1em;
+  color: var(--muted);
+  background: var(--accent-soft);
+  border-inline-start: 4px solid var(--accent);
+  border-start-end-radius: 8px;
+  border-end-end-radius: 8px;
+}
+.md blockquote > :last-child {
+  margin-bottom: 0;
+}
+.md a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.md strong {
+  font-weight: 700;
+}
+.md code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0.15em 0.45em;
+  border-radius: 6px;
+  unicode-bidi: plaintext;
+}
+.md pre {
+  direction: ltr;
+  text-align: left;
+  background: var(--code-bg);
+  padding: 14px 18px;
+  border-radius: 10px;
+  overflow: auto;
+  line-height: 1.65;
+  border: 1px solid var(--border);
+}
+.md pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.82em;
+  white-space: pre;
+  unicode-bidi: normal;
+}
+.md table {
+  border-collapse: collapse;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow: auto;
+}
+.md th,
+.md td {
+  border: 1px solid var(--border);
+  padding: 0.45em 0.9em;
+}
+.md th {
+  background: var(--code-bg);
+  font-weight: 600;
+}
+.md tr:nth-child(2n) td {
+  background: var(--row);
+}
+.md img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.md hr {
+  border: 0;
+  height: 1px;
+  background: var(--border);
+  margin: 2em 0;
+}
+.md mark {
+  background: #fde68a;
+  color: #1f2328;
+  padding: 0 0.2em;
+  border-radius: 3px;
+}
+.md kbd {
+  font-family: var(--mono);
+  font-size: 0.8em;
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--code-bg);
+}

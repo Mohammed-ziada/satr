@@ -1,0 +1,54 @@
+{
+  "name": "satr",
+  "version": "0.1.0",
+  "description": "An Arabic-first Markdown writing workspace with local drafts and recovery history.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Mohamed Ziada",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mohammed-ziada/satr.git"
+  },
+  "homepage": "https://mohammed-ziada.github.io/satr/",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build"
+  },
+  "dependencies": {
+    "@fontsource/amiri": "5.3.1",
+    "@fontsource/cairo": "5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "5.3.1",
+    "@fontsource/noto-naskh-arabic": "5.3.1",
+    "@fontsource/tajawal": "5.3.1",
+    "dompurify": "3.5.2",
+    "marked": "18.4.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/jsdom": "30.0.0",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "globals": "17.15.1",
+    "jsdom": "31.3.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}

@@ -5,7 +5,7 @@ from PIL import Image
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-im = Image.open(ROOT / 'assets/satr-logo.png').convert('RGBA')
+im = Image.open(ROOT / 'design/brand/satr-logo-master.png').convert('RGBA')
 opaque = np.asarray(im)[:, :, 3] >= 128
 height, width = opaque.shape
 y, x = np.indices(opaque.shape)
@@ -58,12 +58,12 @@ def trace(mask):
 paths = {key: trace(mask) for key, mask in regions.items()}
 groups = ''.join(f'<path fill="var(--logo-{ "ink" if key == "word" else "accent"}, {"#111827" if key == "word" else "#0f766e"})" fill-rule="evenodd" d="{value}"/>' for key, value in paths.items())
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title"><title id="title">سَطر | Satr</title><style>@media(prefers-color-scheme:dark){{:root{{--logo-ink:#f1f5f9;--logo-accent:#2dd4bf}}}}</style>{groups}</svg>'
-(ROOT / 'assets/satr-logo.svg').write_text(svg)
+(ROOT / 'public/brand/satr-logo.svg').write_text(svg)
 html = ROOT / 'index.html'
 text = html.read_text()
 markup = f'<svg class="logo" viewBox="0 0 {width} {height}" aria-hidden="true">{groups}</svg>'
 text = text.replace('<span class="logo" aria-hidden="true"></span>', markup)
-text = re.sub(r'<svg class="logo".*?</svg>', lambda _: markup, text, count=1, flags=re.S)
+text = re.sub(r'<svg\s+class="logo".*?</svg>', lambda _: markup, text, count=1, flags=re.S)
 if '        /* Reuse the approved transparent silhouette;' in text:
     start = text.index('        /* Reuse the approved transparent silhouette;')
     end = text.index('        flex: none;', start)
