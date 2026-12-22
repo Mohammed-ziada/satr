@@ -1,0 +1,48 @@
+name: 'خطأ / Bug report'
+description: 'بلّغ عن مشكلة قابلة لإعادة الإنتاج / Report a reproducible problem'
+title: '[Bug]: '
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        شكرًا لمساعدتك. استخدم نصًا تجريبيًا ولا ترفق مسودات أو نسخًا احتياطية خاصة.
+        Please use sample text, not private drafts or backups. Report security vulnerabilities privately: https://github.com/Mohammed-ziada/satr/security/advisories/new
+  - type: textarea
+    id: problem
+    attributes:
+      label: 'المشكلة / What happened?'
+      description: 'صف السلوك الفعلي والمتوقع / Describe actual and expected behavior.'
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 'خطوات إعادة الإنتاج / Reproduction steps'
+      placeholder: '1. افتح… / Open…'
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 'المتصفح ونظام التشغيل / Browser and OS'
+      placeholder: 'Firefox 145, Ubuntu 24.04; or Safari, iOS…'
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 'إصدار سَطر أو الرابط / Satr version or URL'
+      description: 'رقم الإصدار أو commit، والرابط المنشور أو المحلي / Version or commit, and hosted or local URL.'
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: 'مثال أو صورة / Example or screenshot'
+      description: 'أرفق Markdown مصغّرًا أو صورة دون بيانات شخصية / Minimal Markdown or screenshot without personal data.'
+  - type: textarea
+    id: accessibility
+    attributes:
+      label: 'تقنية المساعدة إن وجدت / Assistive technology, if relevant'
+      description: 'اذكر قارئ الشاشة أو التكبير أو أسلوب الإدخال وإصداره / Include screen reader, zoom or input method and version.'

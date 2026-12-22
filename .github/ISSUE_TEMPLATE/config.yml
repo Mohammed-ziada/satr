@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 'ثغرة أمنية / Security vulnerability'
+    url: https://github.com/Mohammed-ziada/satr/security/advisories/new
+    about: 'أبلغ بشكل خاص؛ لا تنشر بيانات حساسة / Report privately; do not publish sensitive data.'
+  - name: 'دليل المساهمة / Contribution guide'
+    url: https://github.com/Mohammed-ziada/satr/blob/main/CONTRIBUTING.md
+    about: 'إعداد المشروع وفحوص التغيير / Project setup and change validation.'

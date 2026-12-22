@@ -4,761 +4,34 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>سَطر | Satr</title>
-    <link rel="icon" type="image/svg+xml" href="assets/satr-icon.svg?v=2" />
-    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      id="fontsLink"
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Amiri:wght@400;700&display=swap"
+    <meta
+      name="description"
+      content="سَطر: مساحة كتابة عربية بماركداون، مع معاينة مباشرة ومسودات محلية ونسخ احتياطية. مفتوح المصدر."
     />
-    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
-
-    <style>
-      :root {
-        --bg: #eef1f5;
-        --panel: #ffffff;
-        --panel-2: #f7f8fa;
-        --text: #1f2328;
-        --muted: #5f6b7a;
-        --border: #dde2e8;
-        --accent: #0f766e;
-        --accent-ink: #ffffff;
-        --accent-soft: #e8f5f3;
-        --header: #0f172a;
-        --header-text: #f1f5f9;
-        --header-line: rgba(255, 255, 255, 0.16);
-        --code-bg: #f2f4f7;
-        --row: #fafbfc;
-        --font: "IBM Plex Sans Arabic", system-ui, sans-serif;
-        --mono:
-          ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
-          monospace;
-        --fs: 17px;
-        color-scheme: light;
-      }
-      [data-theme="dark"] {
-        --bg: #0b0f14;
-        --panel: #10151c;
-        --panel-2: #151b23;
-        --text: #e6edf3;
-        --muted: #94a3b3;
-        --border: #26303c;
-        --accent: #2dd4bf;
-        --accent-ink: #04201d;
-        --accent-soft: #0f2e2a;
-        --header: #05080c;
-        --code-bg: #1a212b;
-        --row: #131920;
-        color-scheme: dark;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        height: 100%;
-        margin: 0;
-      }
-      body {
-        display: flex;
-        flex-direction: column;
-        background: var(--bg);
-        color: var(--text);
-        font:
-          14px/1.5 "IBM Plex Sans Arabic",
-          system-ui,
-          -apple-system,
-          "Segoe UI",
-          Tahoma,
-          sans-serif;
-      }
-      button,
-      select,
-      input,
-      textarea {
-        font: inherit;
-        color: inherit;
-      }
-
-      /* ---------- Header ---------- */
-      .top {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-        padding: 8px 14px;
-        background: var(--header);
-        color: var(--header-text);
-      }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-inline-end: auto;
-        min-width: 0;
-      }
-      .logo {
-        display: block;
-        width: 150px;
-        height: 50px;
-        --logo-ink: var(--header-text);
-        --logo-accent: #2dd4bf;
-        flex: none;
-      }
-      .brand-name {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-        border: 0;
-      }
-      .brand h1 {
-        font-size: 15px;
-        margin: 0;
-        font-weight: 600;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .hbtn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        height: 32px;
-        padding: 0 12px;
-        border-radius: 8px;
-        border: 1px solid var(--header-line);
-        background: transparent;
-        color: var(--header-text);
-        cursor: pointer;
-        font-size: 13px;
-        white-space: nowrap;
-      }
-      .hbtn:hover {
-        background: rgba(255, 255, 255, 0.08);
-      }
-      .hbtn.primary {
-        background: var(--accent);
-        border-color: transparent;
-        color: var(--accent-ink);
-        font-weight: 600;
-      }
-      .hbtn.primary:hover {
-        filter: brightness(1.08);
-      }
-      .hseg {
-        display: inline-flex;
-        border: 1px solid var(--header-line);
-        border-radius: 8px;
-        overflow: hidden;
-        height: 32px;
-      }
-      .hseg button {
-        border: 0;
-        background: transparent;
-        color: var(--header-text);
-        opacity: 0.7;
-        padding: 0 11px;
-        cursor: pointer;
-        font-size: 13px;
-      }
-      .hseg button.on {
-        background: rgba(255, 255, 255, 0.16);
-        opacity: 1;
-        font-weight: 600;
-      }
-      .dd {
-        position: relative;
-      }
-      .menu {
-        position: absolute;
-        top: calc(100% + 6px);
-        inset-inline-end: 0;
-        min-width: 210px;
-        background: var(--panel);
-        color: var(--text);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
-        padding: 6px;
-        display: none;
-        z-index: 50;
-      }
-      .menu.open {
-        display: block;
-      }
-      .menu button {
-        display: block;
-        width: 100%;
-        text-align: start;
-        background: none;
-        border: 0;
-        padding: 8px 10px;
-        border-radius: 6px;
-        cursor: pointer;
-        font-size: 13.5px;
-      }
-      .menu button:hover {
-        background: var(--panel-2);
-      }
-      .menu hr {
-        border: 0;
-        height: 1px;
-        background: var(--border);
-        margin: 4px 0;
-      }
-
-      /* ---------- Panes ---------- */
-      main {
-        flex: 1;
-        display: flex;
-        min-height: 0;
-      }
-      .pane {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-        min-height: 0;
-        background: var(--panel);
-      }
-      #edPane {
-        flex: 0 0 50%;
-      }
-      #pvPane {
-        flex: 1 1 0;
-      }
-      .bar {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        flex-wrap: wrap;
-        padding: 6px 10px;
-        min-height: 46px;
-        border-bottom: 1px solid var(--border);
-        background: var(--panel-2);
-      }
-      .label {
-        font-size: 11.5px;
-        font-weight: 700;
-        color: var(--muted);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        margin-inline-end: 6px;
-      }
-      .tools {
-        display: flex;
-        align-items: center;
-        gap: 2px;
-        flex-wrap: wrap;
-      }
-      .spacer {
-        flex: 1;
-      }
-      .tb {
-        min-width: 30px;
-        height: 30px;
-        padding: 0 7px;
-        border: 1px solid transparent;
-        border-radius: 7px;
-        background: transparent;
-        cursor: pointer;
-        color: var(--text);
-        display: inline-grid;
-        place-items: center;
-        font-size: 14px;
-        line-height: 1;
-      }
-      .tb:hover {
-        background: var(--panel);
-        border-color: var(--border);
-      }
-      .tb svg {
-        width: 16px;
-        height: 16px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      [dir="rtl"] .flip {
-        transform: scaleX(-1);
-      }
-      .sep {
-        width: 1px;
-        height: 20px;
-        background: var(--border);
-        margin: 0 3px;
-      }
-      .seg {
-        display: inline-flex;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        overflow: hidden;
-        height: 30px;
-        background: var(--panel);
-      }
-      .seg button {
-        border: 0;
-        background: transparent;
-        padding: 0 10px;
-        cursor: pointer;
-        font-size: 12.5px;
-        color: var(--muted);
-        white-space: nowrap;
-      }
-      .seg button:hover {
-        color: var(--text);
-      }
-      .seg button.on {
-        background: var(--accent);
-        color: var(--accent-ink);
-        font-weight: 600;
-      }
-      select.sel {
-        height: 30px;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        background: var(--panel);
-        padding: 0 8px;
-        font-size: 12.5px;
-        cursor: pointer;
-      }
-      .chk {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 12.5px;
-        color: var(--muted);
-        cursor: pointer;
-        user-select: none;
-        white-space: nowrap;
-      }
-      .chk input {
-        accent-color: var(--accent);
-        margin: 0;
-      }
-
-      #editor {
-        flex: 1;
-        min-height: 0;
-        width: 100%;
-        resize: none;
-        border: 0;
-        outline: 0;
-        margin: 0;
-        padding: 22px 24px;
-        background: var(--panel);
-        color: var(--text);
-        font-family: var(--font);
-        font-size: var(--fs);
-        line-height: 1.9;
-        tab-size: 2;
-      }
-      #editor.auto {
-        unicode-bidi: plaintext;
-        text-align: start;
-      }
-      #editor::placeholder {
-        color: var(--muted);
-        opacity: 0.7;
-      }
-      #editor.dragover {
-        outline: 2px dashed var(--accent);
-        outline-offset: -10px;
-      }
-      #preview {
-        flex: 1;
-        min-height: 0;
-        overflow: auto;
-        padding: 28px 36px;
-      }
-
-      .divider {
-        flex: 0 0 7px;
-        cursor: col-resize;
-        background: var(--border);
-        touch-action: none;
-        position: relative;
-        outline: 0;
-      }
-      .divider::after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 3px;
-        height: 36px;
-        border-radius: 3px;
-        background: var(--muted);
-        opacity: 0.5;
-        transform: translate(-50%, -50%);
-      }
-      .divider:hover,
-      .divider.drag,
-      .divider:focus-visible {
-        background: var(--accent);
-      }
-
-      main[data-view="editor"] #pvPane,
-      main[data-view="editor"] .divider,
-      main[data-view="preview"] #edPane,
-      main[data-view="preview"] .divider {
-        display: none;
-      }
-      main[data-view="editor"] #edPane {
-        flex: 1 1 auto !important;
-      }
-
-      /* ---------- Status / toast ---------- */
-      .status {
-        display: flex;
-        gap: 16px;
-        align-items: center;
-        flex-wrap: wrap;
-        padding: 4px 14px;
-        font-size: 12px;
-        color: var(--muted);
-        background: var(--panel-2);
-        border-top: 1px solid var(--border);
-      }
-      .saved {
-        margin-inline-start: auto;
-        color: var(--accent);
-        opacity: 0;
-        transition: opacity 0.3s;
-      }
-      .saved.on {
-        opacity: 1;
-      }
-      .toast {
-        position: fixed;
-        bottom: 44px;
-        left: 50%;
-        transform: translate(-50%, 16px);
-        background: var(--header);
-        color: var(--header-text);
-        padding: 9px 18px;
-        border-radius: 999px;
-        font-size: 13px;
-        opacity: 0;
-        pointer-events: none;
-        transition: 0.2s;
-        z-index: 99;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-      }
-      .toast.show {
-        opacity: 1;
-        transform: translate(-50%, 0);
-      }
-      .notice {
-        background: #fef3c7;
-        color: #92400e;
-        padding: 10px 14px;
-        border-radius: 8px;
-        font-size: 14px;
-      }
-
-      @media (max-width: 820px) {
-        main {
-          flex-direction: column;
-        }
-        .divider {
-          display: none;
-        }
-        #edPane,
-        #pvPane {
-          flex: 1 1 50% !important;
-        }
-        main[data-view="editor"] #edPane,
-        main[data-view="preview"] #pvPane {
-          flex: 1 1 100% !important;
-        }
-        #preview {
-          padding: 20px;
-        }
-        #editor {
-          padding: 16px;
-        }
-        .brand h1 {
-          font-size: 14px;
-        }
-      }
-      @media print {
-        :root,
-        [data-theme="dark"] {
-          --text: #111;
-          --muted: #555;
-          --border: #ccc;
-          --code-bg: #f3f4f6;
-          --row: #fafafa;
-          --accent: #0f766e;
-          --accent-soft: #eef7f6;
-          --panel: #fff;
-        }
-        .top,
-        .bar,
-        #edPane,
-        .divider,
-        .status,
-        .toast {
-          display: none !important;
-        }
-        html,
-        body {
-          height: auto;
-          background: #fff;
-        }
-        body,
-        main {
-          display: block;
-        }
-        #pvPane {
-          display: block !important;
-        }
-        #preview {
-          overflow: visible;
-          padding: 0;
-        }
-      }
-
-      .workspace-bar { display:flex; align-items:center; gap:8px; padding:7px 14px; background:var(--panel); border-bottom:1px solid var(--border); flex:none; }
-      .workspace-bar select { max-width:300px; min-width:120px; padding:6px 10px; border:1px solid var(--border); border-radius:8px; background:var(--panel-2); }
-      .action-btn { border:1px solid var(--border); border-radius:8px; background:var(--panel-2); padding:7px 12px; cursor:pointer; color:var(--text); font:inherit; }
-      .action-btn:hover { background:var(--accent-soft); }
-      .danger,.danger-text { color:#b42318; }
-      [data-theme="dark"] .danger,[data-theme="dark"] .danger-text { color:#fda4af; }
-      .delete-button { display:inline-flex; align-items:center; justify-content:center; min-width:40px; }
-      .delete-name { font-weight:700; overflow-wrap:anywhere; }
-      .action-btn:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-      .local-note { margin-inline-start:auto; color:var(--muted); font-size:12px; }
-      .saved.error { color:#b42318; opacity:1; }
-      [data-theme="dark"] .saved.error { color:#fda4af; }
-      .more-toggle { display:none; }
-      dialog { width:min(600px,calc(100vw - 32px)); max-height:80dvh; padding:24px; border:1px solid var(--border); border-radius:16px; background:var(--panel); color:var(--text); box-shadow:0 16px 64px #0004; }
-      dialog::backdrop { background:#0008; }
-      dialog h2 { margin:0 0 14px; font-size:20px; }
-      dialog label { display:block; margin-bottom:8px; }
-      dialog input { width:100%; border:1px solid var(--border); border-radius:8px; padding:10px; background:var(--panel-2); }
-      .dialog-actions,.dialog-top { display:flex; align-items:center; gap:10px; justify-content:space-between; margin-top:16px; }
-      .dialog-top { margin:0; } .dialog-top h2 { margin:0; }
-      .muted { color:var(--muted); font-size:13px; }
-      .history-item { padding:16px 0; border-top:1px solid var(--border); }
-      .history-item time { font-size:12px; color:var(--muted); }
-      .history-item pre { white-space:pre-wrap; overflow-wrap:anywhere; max-height:180px; overflow:auto; font:14px/1.7 var(--font); }
-      @media (max-width:600px) {
-        .top { display:grid; grid-template-columns:1fr auto auto auto; gap:6px; padding:6px 10px; }
-        .top .brand { grid-row:1; grid-column:1; } .logo { width:104px; height:36px; }
-        #langBtn { grid-row:1; grid-column:2; } #themeBtn { grid-row:1; grid-column:3; }
-        .top > .dd { grid-row:1; grid-column:4; }
-        #copyBtn { display:none; }
-        #viewSeg { grid-row:2; grid-column:1 / -1; display:flex; }
-        #viewSeg button { flex:1; min-height:40px; }
-        .hbtn { min-height:44px; padding:0 8px; } #themeBtn { min-width:44px; }
-        .workspace-bar { padding:6px 10px; gap:5px; }
-        .workspace-bar select { flex:1; min-width:0; width:0; }
-        .action-btn,.workspace-bar select { min-height:44px; padding:6px 8px; font-size:12px; }
-        .local-note { display:none; }
-        #edPane > .bar { padding:6px 10px; gap:4px; }
-        #edPane > .bar .label, #edPane > .bar .spacer, #edPane > .bar .sep { display:none; }
-        #editorTools { width:100%; gap:4px; }
-        #editorTools .tb { min-width:44px; height:44px; }
-        .secondary-tool, #dirSeg { display:none; }
-        .more-toggle { display:inline-flex; align-items:center; justify-content:center; margin-inline-start:auto; padding:0; width:44px; font-size:0; }
-        .more-toggle::after { content:"•••"; font-size:18px; }
-        .show-tools .secondary-tool { display:inline-flex; align-items:center; justify-content:center; }
-        .show-tools #dirSeg { display:flex; width:100%; }
-        #dirSeg button { flex:1; min-height:44px; }
-        .status { flex-wrap:wrap; gap:3px; padding:5px 10px; font-size:10px; }
-        .status .saved { margin-inline-start:0; }
-        #fontSel { max-width:145px; }
-        #pvPane .bar { gap:3px; padding:6px; }
-        #pvPane .tb { min-width:36px; height:44px; }
-        #pvPane .label { display:none; }
-        .workspace-bar, .top, .status { flex-shrink:0; }
-      }
-      @media print { .workspace-bar,dialog { display:none !important; } }
-    </style>
-
-    <style id="mdcss">
-      .md {
-        font-family: var(--font);
-        font-size: var(--fs);
-        line-height: 1.9;
-        color: var(--text);
-        max-width: 880px;
-        margin: 0 auto;
-        overflow-wrap: break-word;
-      }
-      .md > :first-child {
-        margin-top: 0;
-      }
-      .md h1,
-      .md h2,
-      .md h3,
-      .md h4,
-      .md h5,
-      .md h6 {
-        margin: 1.5em 0 0.6em;
-        line-height: 1.45;
-        font-weight: 700;
-      }
-      .md h1 {
-        font-size: 2em;
-        padding-bottom: 0.3em;
-        border-bottom: 1px solid var(--border);
-      }
-      .md h2 {
-        font-size: 1.5em;
-        padding-bottom: 0.25em;
-        border-bottom: 1px solid var(--border);
-      }
-      .md h3 {
-        font-size: 1.25em;
-      }
-      .md h4 {
-        font-size: 1.05em;
-      }
-      .md h5 {
-        font-size: 0.95em;
-      }
-      .md h6 {
-        font-size: 0.9em;
-        color: var(--muted);
-      }
-      .md p,
-      .md ul,
-      .md ol,
-      .md blockquote,
-      .md pre,
-      .md table,
-      .md dl {
-        margin: 0 0 1em;
-      }
-      .md ul,
-      .md ol {
-        padding-inline-start: 1.8em;
-      }
-      .md li > ul,
-      .md li > ol {
-        margin: 0.25em 0 0;
-      }
-      .md li + li {
-        margin-top: 0.2em;
-      }
-      .md li:has(> input[type="checkbox"]) {
-        list-style: none;
-      }
-      .md li > input[type="checkbox"] {
-        margin-inline: -1.4em 0.45em;
-        vertical-align: middle;
-        accent-color: var(--accent);
-        width: 1em;
-        height: 1em;
-      }
-      .md blockquote {
-        margin-inline: 0;
-        padding: 0.5em 1.1em;
-        color: var(--muted);
-        background: var(--accent-soft);
-        border-inline-start: 4px solid var(--accent);
-        border-start-end-radius: 8px;
-        border-end-end-radius: 8px;
-      }
-      .md blockquote > :last-child {
-        margin-bottom: 0;
-      }
-      .md a {
-        color: var(--accent);
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-      .md strong {
-        font-weight: 700;
-      }
-      .md code {
-        font-family: var(--mono);
-        font-size: 0.85em;
-        background: var(--code-bg);
-        padding: 0.15em 0.45em;
-        border-radius: 6px;
-        unicode-bidi: plaintext;
-      }
-      .md pre {
-        direction: ltr;
-        text-align: left;
-        background: var(--code-bg);
-        padding: 14px 18px;
-        border-radius: 10px;
-        overflow: auto;
-        line-height: 1.65;
-        border: 1px solid var(--border);
-      }
-      .md pre code {
-        background: none;
-        padding: 0;
-        font-size: 0.82em;
-        white-space: pre;
-        unicode-bidi: normal;
-      }
-      .md table {
-        border-collapse: collapse;
-        display: block;
-        width: max-content;
-        max-width: 100%;
-        overflow: auto;
-      }
-      .md th,
-      .md td {
-        border: 1px solid var(--border);
-        padding: 0.45em 0.9em;
-      }
-      .md th {
-        background: var(--code-bg);
-        font-weight: 600;
-      }
-      .md tr:nth-child(2n) td {
-        background: var(--row);
-      }
-      .md img {
-        max-width: 100%;
-        height: auto;
-        border-radius: 8px;
-      }
-      .md hr {
-        border: 0;
-        height: 1px;
-        background: var(--border);
-        margin: 2em 0;
-      }
-      .md mark {
-        background: #fde68a;
-        color: #1f2328;
-        padding: 0 0.2em;
-        border-radius: 3px;
-      }
-      .md kbd {
-        font-family: var(--mono);
-        font-size: 0.8em;
-        padding: 0.1em 0.45em;
-        border: 1px solid var(--border);
-        border-bottom-width: 2px;
-        border-radius: 5px;
-        background: var(--code-bg);
-      }
-    </style>
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" type="image/svg+xml" href="/brand/satr-icon.svg" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
   </head>
   <body>
     <header class="top">
       <div class="brand">
-        <svg class="logo" viewBox="0 0 2172 724" aria-hidden="true"><path fill="var(--logo-accent, #0f766e)" fill-rule="evenodd" d="M769,144 900,145 900,187 893,189 859,189 859,576 900,578 899,620 777,621 767,617 759,607 758,594 763,584 768,580 775,577 812,576 812,189 773,189 764,187 756,181 752,173 752,160 760,148ZM318,206 738,207 754,218 760,234 760,344 257,343 240,334 232,324 228,314 227,288 233,266 245,245 263,227 291,212ZM311,423 759,423 759,539 755,548 745,558 735,562 714,563 226,562 211,553 204,539 205,510 210,493 219,475 240,451 259,438 280,429Z"/><path fill="var(--logo-accent, #0f766e)" fill-rule="evenodd" d="M1100,470 1148,470 1131,497 1101,524ZM1265,510 1296,513 1313,521 1319,527 1307,543 1291,532 1274,529 1260,531 1255,534 1252,540 1252,545 1256,551 1302,565 1309,569 1319,581 1321,604 1318,612 1309,622 1292,630 1277,632 1255,630 1238,624 1224,613 1236,596 1246,604 1268,612 1286,611 1297,603 1298,594 1295,588 1280,581 1250,574 1238,567 1230,556 1229,538 1235,525 1244,517ZM1542,516 1545,517 1545,541 1565,541 1565,557 1545,557 1545,608 1551,613 1564,611 1569,622 1567,626 1557,630 1537,629 1531,626 1526,619 1524,612 1524,557 1510,557 1510,541 1524,541 1524,521ZM1413,539 1437,542 1446,547 1453,555 1457,572 1456,629 1436,629 1435,620 1420,629 1398,630 1386,625 1376,611 1376,592 1381,583 1392,576 1416,574 1436,582 1435,566 1426,557 1406,556 1390,565 1382,557 1381,552 1387,547 1401,541ZM1673,539 1683,541 1679,560 1662,559 1647,570 1647,629 1626,629 1626,541 1647,541 1648,553 1655,545ZM1396,605 1398,610 1405,615 1423,616 1436,609 1436,594 1424,588 1407,588 1398,594Z"/><path fill="var(--logo-ink, #111827)" fill-rule="evenodd" d="M1349,98 1352,98 1352,253 1388,225 1407,216 1431,209 1472,208 1504,217 1532,236 1551,259 1559,276 1565,301 1563,350 1570,358 1582,363 1607,363 1618,359 1628,349 1632,337 1633,284 1695,266 1698,269 1698,348 1702,355 1712,362 1720,364 1739,362 1751,352 1755,341 1756,276 1819,256 1819,342 1821,349 1830,360 1838,364 1855,365 1865,362 1873,355 1878,343 1874,243 1943,214 1946,341 1941,380 1930,407 1915,424 1905,431 1881,441 1865,444 1837,444 1821,440 1804,431 1788,414 1766,434 1736,444 1711,444 1694,440 1676,430 1662,415 1640,433 1620,441 1605,444 1577,444 1556,439 1536,428 1524,416 1507,429 1493,436 1468,442 1194,442 1160,430 1157,448 1148,470 1100,470 1100,524 1093,529 1060,543 1037,548 1005,550 974,545 973,470 1023,472 1053,465 1076,451 1092,428 1097,408 1095,258 1103,247 1165,222 1166,336 1173,351 1181,358 1195,363 1251,363 1264,358 1273,350 1282,327 1280,130ZM1822,132 1824,132 1823,157 1817,168 1695,206 1698,178 1704,169ZM900,145 909,150 915,163 912,178 901,187ZM1500,334 1499,312 1493,300 1484,291 1471,285 1453,282 1422,285 1385,299 1358,318 1337,342 1328,357 1327,363 1474,362 1486,357 1495,349ZM900,579 910,586 913,593 913,606 908,614 901,619Z"/></svg>
+        <svg class="logo" viewBox="0 0 2172 724" aria-hidden="true">
+          <path
+            fill="var(--logo-accent, #0f766e)"
+            fill-rule="evenodd"
+            d="M769,144 900,145 900,187 893,189 859,189 859,576 900,578 899,620 777,621 767,617 759,607 758,594 763,584 768,580 775,577 812,576 812,189 773,189 764,187 756,181 752,173 752,160 760,148ZM318,206 738,207 754,218 760,234 760,344 257,343 240,334 232,324 228,314 227,288 233,266 245,245 263,227 291,212ZM311,423 759,423 759,539 755,548 745,558 735,562 714,563 226,562 211,553 204,539 205,510 210,493 219,475 240,451 259,438 280,429Z"
+          />
+          <path
+            fill="var(--logo-accent, #0f766e)"
+            fill-rule="evenodd"
+            d="M1100,470 1148,470 1131,497 1101,524ZM1265,510 1296,513 1313,521 1319,527 1307,543 1291,532 1274,529 1260,531 1255,534 1252,540 1252,545 1256,551 1302,565 1309,569 1319,581 1321,604 1318,612 1309,622 1292,630 1277,632 1255,630 1238,624 1224,613 1236,596 1246,604 1268,612 1286,611 1297,603 1298,594 1295,588 1280,581 1250,574 1238,567 1230,556 1229,538 1235,525 1244,517ZM1542,516 1545,517 1545,541 1565,541 1565,557 1545,557 1545,608 1551,613 1564,611 1569,622 1567,626 1557,630 1537,629 1531,626 1526,619 1524,612 1524,557 1510,557 1510,541 1524,541 1524,521ZM1413,539 1437,542 1446,547 1453,555 1457,572 1456,629 1436,629 1435,620 1420,629 1398,630 1386,625 1376,611 1376,592 1381,583 1392,576 1416,574 1436,582 1435,566 1426,557 1406,556 1390,565 1382,557 1381,552 1387,547 1401,541ZM1673,539 1683,541 1679,560 1662,559 1647,570 1647,629 1626,629 1626,541 1647,541 1648,553 1655,545ZM1396,605 1398,610 1405,615 1423,616 1436,609 1436,594 1424,588 1407,588 1398,594Z"
+          />
+          <path
+            fill="var(--logo-ink, #111827)"
+            fill-rule="evenodd"
+            d="M1349,98 1352,98 1352,253 1388,225 1407,216 1431,209 1472,208 1504,217 1532,236 1551,259 1559,276 1565,301 1563,350 1570,358 1582,363 1607,363 1618,359 1628,349 1632,337 1633,284 1695,266 1698,269 1698,348 1702,355 1712,362 1720,364 1739,362 1751,352 1755,341 1756,276 1819,256 1819,342 1821,349 1830,360 1838,364 1855,365 1865,362 1873,355 1878,343 1874,243 1943,214 1946,341 1941,380 1930,407 1915,424 1905,431 1881,441 1865,444 1837,444 1821,440 1804,431 1788,414 1766,434 1736,444 1711,444 1694,440 1676,430 1662,415 1640,433 1620,441 1605,444 1577,444 1556,439 1536,428 1524,416 1507,429 1493,436 1468,442 1194,442 1160,430 1157,448 1148,470 1100,470 1100,524 1093,529 1060,543 1037,548 1005,550 974,545 973,470 1023,472 1053,465 1076,451 1092,428 1097,408 1095,258 1103,247 1165,222 1166,336 1173,351 1181,358 1195,363 1251,363 1264,358 1273,350 1282,327 1280,130ZM1822,132 1824,132 1823,157 1817,168 1695,206 1698,178 1704,169ZM900,145 909,150 915,163 912,178 901,187ZM1500,334 1499,312 1493,300 1484,291 1471,285 1453,282 1422,285 1385,299 1358,318 1337,342 1328,357 1327,363 1474,362 1486,357 1495,349ZM900,579 910,586 913,593 913,606 908,614 901,619Z"
+          />
+        </svg>
         <h1 class="brand-name" data-i18n="title"></h1>
       </div>
 
@@ -778,6 +51,9 @@
           <button data-act="dlMd" data-i18n="dlMd"></button>
           <button data-act="dlHtml" data-i18n="dlHtml"></button>
           <button data-act="print" data-i18n="print"></button>
+          <hr />
+          <button data-act="backupExport" data-i18n="backupExport"></button>
+          <button data-act="backupImport" data-i18n="backupImport"></button>
           <hr />
           <button data-act="copyMd" data-i18n="copyMd"></button>
           <button data-act="copyHtml" data-i18n="copyHtml"></button>
@@ -801,6 +77,7 @@
         accept=".md,.markdown,.mdown,.txt,text/markdown,text/plain"
         hidden
       />
+      <input id="backupIn" type="file" accept=".json,application/json" hidden />
     </header>
 
     <nav class="workspace-bar" aria-label="المسودات" data-i18n-title="drafts">
@@ -808,8 +85,24 @@
       <button class="action-btn" id="newDraft" data-i18n="newDraft"></button>
       <button class="action-btn" id="renameDraft" data-i18n="renameDraft"></button>
       <button class="action-btn" id="historyBtn" data-i18n="history"></button>
-      <button class="action-btn danger delete-button" id="deleteDraft" data-i18n-title="deleteDraft">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg>
+      <button
+        class="action-btn danger delete-button"
+        id="deleteDraft"
+        data-i18n-title="deleteDraft"
+      >
+        <svg
+          aria-hidden="true"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7" />
+        </svg>
       </button>
       <span class="local-note" data-i18n="localOnly"></span>
     </nav>
@@ -881,33 +174,22 @@
             <button class="tb secondary-tool" data-cmd="hr" data-i18n-title="hr">
               <svg viewBox="0 0 24 24"><path d="M4 12h16" /></svg>
             </button>
-            <button class="tb more-toggle" id="moreTools" aria-expanded="false" aria-controls="editorTools dirSeg" data-i18n="moreTools"></button>
+            <button
+              class="tb more-toggle"
+              id="moreTools"
+              aria-expanded="false"
+              aria-controls="editorTools dirSeg"
+              data-i18n="moreTools"
+            ></button>
           </div>
           <span class="spacer"></span>
           <div class="seg" id="dirSeg">
-            <button
-              data-dir="auto"
-              data-i18n="dirAuto"
-              data-i18n-title="dirAutoT"
-            ></button>
-            <button
-              data-dir="rtl"
-              data-i18n="dirRtl"
-              data-i18n-title="dirRtlT"
-            ></button>
-            <button
-              data-dir="ltr"
-              data-i18n="dirLtr"
-              data-i18n-title="dirLtrT"
-            ></button>
+            <button data-dir="auto" data-i18n="dirAuto" data-i18n-title="dirAutoT"></button>
+            <button data-dir="rtl" data-i18n="dirRtl" data-i18n-title="dirRtlT"></button>
+            <button data-dir="ltr" data-i18n="dirLtr" data-i18n-title="dirLtrT"></button>
           </div>
         </div>
-        <textarea
-          id="editor"
-          spellcheck="false"
-          autocomplete="off"
-          autocapitalize="off"
-        ></textarea>
+        <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
       </section>
 
       <div
@@ -925,16 +207,8 @@
           <span class="spacer"></span>
           <select class="sel" id="fontSel" data-i18n-title="font"></select>
           <div class="seg">
-            <button
-              id="fsDown"
-              data-i18n-title="smaller"
-              style="font-size: 11px"
-            >
-              A−
-            </button>
-            <button id="fsUp" data-i18n-title="bigger" style="font-size: 14px">
-              A+
-            </button>
+            <button id="fsDown" data-i18n-title="smaller" style="font-size: 11px">A−</button>
+            <button id="fsUp" data-i18n-title="bigger" style="font-size: 14px">A+</button>
           </div>
           <label class="chk"
             ><input type="checkbox" id="syncChk" /><span data-i18n="sync"></span
@@ -945,7 +219,8 @@
     </main>
 
     <footer class="status">
-      <span id="stats"></span><span class="saved" id="saved" role="status" aria-live="polite"></span>
+      <span id="stats"></span
+      ><span class="saved" id="saved" role="status" aria-live="polite"></span>
     </footer>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -971,130 +246,14 @@
       </form>
     </dialog>
     <dialog id="historyDialog" aria-labelledby="historyTitle">
-      <div class="dialog-top"><h2 id="historyTitle" data-i18n="historyTitle"></h2>
-      <button class="action-btn" data-close-dialog data-i18n="close"></button></div>
+      <div class="dialog-top">
+        <h2 id="historyTitle" data-i18n="historyTitle"></h2>
+        <button class="action-btn" data-close-dialog data-i18n="close"></button>
+      </div>
       <p class="muted" data-i18n="historyHint"></p>
       <div id="historyList"></div>
     </dialog>
 
-    <!-- ========== Sample documents ========== -->
-    <script type="text/markdown" id="sample-ar">
-      # مرحباً بك في محرر الماركداون العربي 👋
-
-      اكتب **ماركداون** في المحرر وشاهد النتيجة _مباشرةً_ في نافذة المعاينة. المحرر مصمَّم للكتابة العربية من اليمين إلى اليسار، ويمكنك المزج بين العربية و English في السطر نفسه دون مشاكل.
-
-      ## تنسيق النص
-
-      - **نص عريض** بين نجمتين مزدوجتين
-      - _نص مائل_ بين نجمتين مفردتين
-      - ~~نص يتوسطه خط~~ بين علامتَي تيلدا مزدوجتين
-      - `كود داخل السطر` بين علامتَي backtick
-
-      ## القوائم
-
-      ### قائمة مرقّمة
-
-      1. افتح ملف ماركداون أو الصق النص هنا
-      2. عدّل المحتوى كما تريد
-      3. صدّر النتيجة بصيغة `.md` أو `.html` أو PDF
-
-      ### قائمة مهام
-
-      - [x] كتابة المحتوى
-      - [x] مراجعة التنسيق
-      - [ ] النشر
-
-      ## الاقتباسات
-
-      > العلم في الصغر كالنقش على الحجر.
-
-      ## الجداول
-
-      | الاسم | المدينة | الوظيفة         |
-      | ----- | :-----: | --------------- |
-      | أحمد  | القاهرة | مصمم واجهات     |
-      | سارة  | الرياض  | مطوّرة          |
-      | Omar  |  Dubai  | Product Manager |
-
-      ## الروابط والصور
-
-      أضف [رابطاً مثل هذا](https://ar.wikipedia.org) أو صورة بالصيغة `![وصف الصورة](الرابط)`.
-
-      ## الكود
-
-      تُعرض كتل الكود دائماً من اليسار إلى اليمين:
-
-      ```js
-      function greet(name) {
-        return `مرحباً يا ${name}!`;
-      }
-
-      console.log(greet("سارة"));
-      ```
-
-      ---
-
-      ### English inside an Arabic document
-
-      This paragraph is written in English, so in **Auto** mode it is shown left-to-right automatically, while the Arabic paragraphs stay right-to-left.
-
-      > 💡 **نصيحة:** غيّر اتجاه النص من أزرار (تلقائي / من اليمين / من اليسار)، وبدّل لغة الواجهة من زر **English** في الأعلى.
-    </script>
-
-    <script type="text/markdown" id="sample-en">
-      # Welcome to the Arabic Markdown Editor 👋
-
-      Type **Markdown** in the editor and see the result _instantly_ in the preview. The editor is built for right-to-left Arabic, and you can mix English and العربية in the same line without problems.
-
-      ## Text formatting
-
-      - **Bold text** with double asterisks
-      - _Italic text_ with single asterisks
-      - ~~Strikethrough~~ with double tildes
-      - `Inline code` with backticks
-
-      ## Lists
-
-      1. Open a Markdown file or paste your text
-      2. Edit the content
-      3. Export as `.md`, `.html` or PDF
-
-      - [x] Write the content
-      - [x] Review the formatting
-      - [ ] Publish
-
-      ## Mixed-direction content
-
-      هذه الفقرة مكتوبة بالعربية، لذلك تُعرض تلقائياً من اليمين إلى اليسار في وضع **تلقائي**، بينما تبقى الفقرات الإنجليزية من اليسار إلى اليمين.
-
-      > العلم في الصغر كالنقش على الحجر.
-
-      | Name  |  City  | Role        |
-      | ----- | :----: | ----------- |
-      | Ahmed | Cairo  | UI Designer |
-      | سارة  | الرياض | مطوّرة      |
-
-      ## Links & images
-
-      Add a [link like this](https://en.wikipedia.org) or an image with `![description](url)`.
-
-      ## Code
-
-      Code blocks are always shown left-to-right:
-
-      ```js
-      function greet(name) {
-        return `Hello, ${name}!`;
-      }
-      ```
-
-      ---
-
-      > 💡 **Tip:** change the text direction with the **Auto / RTL / LTR** buttons, and switch the interface language with the **العربية** button at the top.
-    </script>
-
-    <script src="assets/drafts.js?v=2"></script>
-    <script src="assets/editor.js?v=2"></script>
-
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
