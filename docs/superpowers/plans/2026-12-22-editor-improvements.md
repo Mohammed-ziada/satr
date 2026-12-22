@@ -35,7 +35,7 @@
 
 ## Final verification and release
 - [x] Review diff for data loss and stale save paths; fix material issues and rerun checks.
-- [ ] Merge the verified feature branch locally into main, push using the isolated personal credentials, and verify Pages serves the new files and behavior.
+- [x] Merge the verified feature branch locally into main, push using the isolated personal credentials, and verify Pages serves the new files and behavior.
 
 ## Verification ledger
 
@@ -43,3 +43,4 @@
 - Task 2 complete: Arabic/English sample headings, lists, tables, and code indentation inspected; SVG rendered with no backdrop; mobile 390px and 320px, RTL/LTR, dark/light inspected.
 - Independent final review found one P1 stale-tab rename data-loss path. Fixed with an independent observed-text baseline plus editor refresh after rename; reproducing test failed before the fix and passed after it.
 - Full suite: 15 tests passed. No deferred findings.
+- Release complete: feature branch merged into main, personal-account push verified, Pages build succeeded for 9c70459, live HTML/scripts/SVG matched local files, and live browser UI was inspected.
